@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>TOKEN LAUNCH RADAR</div>
+  <div class="tagline">Which pre-token protocol is worth farming next — ranked by what its launch would be worth, with the steps to farm it.</div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="strip" id="strip" aria-label="Integrity strip"></section>
+
+<section class="panel" id="method">
+  <h2>How the value is worked out — every input is a column, nothing is a hardcoded list</h2>
+  <div class="formula">implied value = TVL &times; peer multiple &times; momentum &times; age factor</div>
+  <div class="cols">
+    <div>
+      <h3>Peer multiple</h3>
+      <p id="multNote"></p>
+      <h3>Token odds</h3>
+      <p>Share of same-category peers that record a token, shrunk toward the global token-record rate with a prior of 12 peers. Odds are a peer-record rate, not a prediction that a token will issue.</p>
+      <h3>Momentum &amp; age</h3>
+      <p>Momentum = 1 + 0.4 &times; 7-day TVL change clamped to &minus;50…+100%. Age factor = 0.70 + 0.30 &times; min(age, 1095d)/1095d; 0.85 when the listing date is missing. Unreported 7-day change counts as 1.00 and is flagged.</p>
+    </div>
+    <div>
+      <h3>Held-out tests — the value terms, tested twice</h3>
+      <p>Peer multiples are fitted on one half of the token-bearing peers and used to predict the other half's market caps. Median absolute log<sub>10</sub> error and share of predictions within 3&times;:</p>
+      <table class="mini" id="validTable"></table>
+      <h3>Farm verdicts — costed, thresholds stated</h3>
+      <p id="thresholds"></p>
+      <p class="fine" id="gasNote"></p>
+    </div>
+  </div>
+  <p class="fine">Language: a protocol on this board <b>records no token</b> in the snapshot — that is DefiLlama's record, not proof it has none. Implied values are this radar's own claims, never the snapshot's. Gas figures are planning estimates, not quotes.</p>
+</section>
+
+<section class="controls" aria-label="Filters">
+  <input id="q" type="search" placeholder="Search name or slug…" autocomplete="off">
+  <select id="fCat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="fChain" aria-label="Chain"><option value="">All chains</option></select>
+  <select id="fVerdict" aria-label="Verdict">
+    <option value="">All verdicts</option><option>FARM</option><option>WAIT</option><option>SKIP</option>
+  </select>
+  <select id="fList" aria-label="List">
+    <option value="">Watchlist + early</option><option value="watch">Watchlist only</option><option value="early">Early only (below floor)</option>
+  </select>
+  <label class="minodds">Min odds <input id="fOdds" type="number" min="0" max="100" step="5" placeholder="0">%</label>
+  <button id="reset" type="button">Reset</button>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <table class="board" id="board">
+    <thead><tr>
+      <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+      <th data-k="chains">Chains</th><th data-k="tvl" class="num">TVL</th><th data-k="chg" class="num">7d</th>
+      <th data-k="age" class="num">Age</th><th data-k="mult" class="num">Peer &times;</th>
+      <th data-k="odds" class="num">Token odds</th><th data-k="implied" class="num">Implied value</th>
+      <th data-k="ev" class="num">Exp. value</th><th data-k="cost" class="num">Est. cost</th>
+      <th data-k="verdict">Verdict</th><th>Flags</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+
+<section class="panel detail" id="detail" hidden></section>
+
+<section class="panel">
+  <h2>Already trading — the market's own values, not ranked</h2>
+  <p class="fine">These protocols record a token, so they are set aside from the board. Shown by market cap so the reader can see the peer set the multiples come from.</p>
+  <table class="mini live" id="liveTable"></table>
+</section>
+
+<footer class="fine">Source: sealed DefiLlama snapshot, fetched once — see header. No network is used by this page; all figures come from the snapshot plus the stated model. Farm steps name costs and times; check the protocol's own pages before moving funds.</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
